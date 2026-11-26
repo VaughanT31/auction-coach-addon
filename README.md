@@ -78,6 +78,7 @@ Today's Plan suggests a lumber craft when you have the lumber and the materials,
 
 - **Sale messages:** when an auction sells, a chat line says so. The game doesn't say how many of a stack sold, so the mailbox gives the exact amount: open it and one line per item says how many sold and the gold after the AH cut. Partly sold stacks show *112 sold* on the Auctions tab.
 - **Undercut timing:** learns how fast each item gets undercut, so you know which ones need watching.
+- **Undercut popup:** a small popup that fades away when one of your listings is undercut, never in combat or an instance.
 - **Fits how you play:** tell it whether you check the AH rarely, often or constantly (casual, active or camper), and the advice adapts.
 - **Grey items:** says to vendor them. Most grey AH listings are gold sellers moving gold, so their AH prices are not real.
 - **Vendor and delete protection:** warns before you sell or delete something valuable, and offers to buy it straight back from the vendor.

@@ -1,6 +1,8 @@
 -- Auction Coach - the gold per hour window (0.13), /ac gph.
 --
 --   Start / Pause / Resume / Stop   by hand only (Data/Session.lua)
+--   Session / History / By profession   which list shows, one button each
+--             above Start (1.7.0; was one button that cycled)
 --   Now       time, gold per hour, gold looted, items' value, the best items
 --   History   your last sessions: when, where, how long, gold per hour
 --   By profession  those sessions added up per gathering profession
@@ -13,7 +15,7 @@ local L, Util, Skin = ns.L, ns.Util, ns.Skin
 local Window = {}
 ns.SessionWindow = Window
 
-local WIDTH, HEIGHT = 340, 400
+local WIDTH, HEIGHT = 340, 428
 -- Minimised: the title, gold per hour and the four lines under it.
 local MINI_HEIGHT = 156
 local PAD = 14
@@ -22,13 +24,13 @@ local ROW_HEIGHT = 18
 
 local GREY = "|cff999999"
 
-local frame, big, lines, rows, startButton, pauseButton, stopButton, historyButton, emptyText
+local frame, big, lines, rows, startButton, pauseButton, stopButton, emptyText
 local buttons
--- The list under the numbers: "now", "history" or "professions". The button
--- goes through them in turn and is named for the next one.
+-- The list under the numbers: "now", "history" or "professions", one
+-- tab each (Skin.Tab), the current one shown as selected.
 local listView = "now"
-local NEXT_VIEW = { now = "history", history = "professions", professions = "now" }
-local VIEW_LABEL = { now = "GPH_NOW", history = "GPH_HISTORY", professions = "GPH_BY_PROFESSION" }
+local VIEWS = { { "now", "GPH_NOW" }, { "history", "GPH_HISTORY" }, { "professions", "GPH_BY_PROFESSION" } }
+local viewButtons = {}
 local ticker
 
 local function Clock(seconds)
@@ -141,27 +143,34 @@ local function Create()
     emptyText:SetPoint("RIGHT", -PAD, 0)
     emptyText:SetJustifyH("LEFT")
 
-    startButton = Skin.Button(frame, L.GPH_START, 74, 22)
+    -- Three across, the same width, with 6 between.
+    local third = math.floor((WIDTH - 2 * PAD - 12) / 3)
+    for i, view in ipairs(VIEWS) do
+        local button = Skin.Tab(frame, L[view[2]], third, 22)
+        button:SetPoint("BOTTOMLEFT", PAD + (i - 1) * (third + 6), 40)
+        button:SetScript("OnClick", function()
+            listView = view[1]
+            Window:Refresh()
+        end)
+        button.view = view[1]
+        viewButtons[#viewButtons + 1] = button
+    end
+
+    startButton = Skin.Button(frame, L.GPH_START, third, 22)
     startButton:SetPoint("BOTTOMLEFT", PAD, 12)
     startButton:SetScript("OnClick", function() ns.Session:Start() end)
-    pauseButton = Skin.Button(frame, L.GPH_PAUSE, 74, 22)
+    pauseButton = Skin.Button(frame, L.GPH_PAUSE, third, 22)
     pauseButton:SetPoint("LEFT", startButton, "RIGHT", 6, 0)
     pauseButton:SetScript("OnClick", function()
         if ns.Session:Running() then ns.Session:Pause() else ns.Session:Resume() end
     end)
-    stopButton = Skin.Button(frame, L.GPH_STOP, 74, 22)
+    stopButton = Skin.Button(frame, L.GPH_STOP, third, 22)
     stopButton:SetPoint("LEFT", pauseButton, "RIGHT", 6, 0)
     stopButton:SetScript("OnClick", function()
         local t = ns.Session:Stop()
         if t then Util.Print(L.GPH_STOPPED:format(Clock(t.seconds), Util.FormatMoney(t.total), t.perHour and Util.FormatMoney(t.perHour) or "-")) end
     end)
-    historyButton = Skin.Button(frame, L.GPH_HISTORY, 88, 22)
-    historyButton:SetPoint("BOTTOMRIGHT", -PAD, 12)
-    historyButton:SetScript("OnClick", function()
-        listView = NEXT_VIEW[listView]
-        Window:Refresh()
-    end)
-    buttons = { startButton, pauseButton, stopButton, historyButton }
+    buttons = { startButton, pauseButton, stopButton, unpack(viewButtons) }
 
     MinimiseButton()
     ApplySize()
@@ -194,7 +203,7 @@ function Window:Refresh()
     pauseButton:SetEnabled(session ~= nil)
     pauseButton:SetText(session and not running and L.GPH_RESUME or L.GPH_PAUSE)
     stopButton:SetEnabled(session ~= nil)
-    historyButton:SetText(L[VIEW_LABEL[NEXT_VIEW[listView]]])
+    for _, button in ipairs(viewButtons) do button:SetActive(button.view == listView) end
 
     local t = session and ns.Session:Totals(session)
     if t then

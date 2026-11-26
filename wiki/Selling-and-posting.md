@@ -20,6 +20,8 @@ Put an item in the Auction House sell box and the post helper suggests a price a
 
 The **Auctions** tab (`/ac auctions`) shows which of your listings are undercut and what to do about each. Partly sold stacks show, for example, *112 sold*.
 
+When a listing you posted as the cheapest is seen undercut, at the Auction House or when fresh prices load, a small **undercut popup** near the top of the screen names the item, the new lowest price and yours, then fades away after a few seconds. It never shows in combat or inside a dungeon, raid, arena or battleground: it waits until you're out. Click it to close it, or turn it off with **Undercut popup** in the options.
+
 ### Why isn't it selling?
 
 The **Why** column on the Auctions tab gives every listing a short answer at a glance: *Undercut*, *Overpriced*, *Slow seller*, *Long queue*, *Just posted* or *Fast seller*, the same labels as your website report. Hover a listing for the full answer: someone listed it cheaper, your price is over what it usually sells for, it simply sells slowly on your realm, or it's just early days. It also says how many cheaper listings are ahead of yours and about how long to expect.

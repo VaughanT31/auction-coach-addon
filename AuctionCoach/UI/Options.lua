@@ -112,6 +112,7 @@ local function Build()
     Checkbox("scanWithApp", L.OPT_SCAN_WITH_APP, L.OPT_SCAN_WITH_APP_TIP, false)
     Checkbox("saleMessages", L.OPT_SALES, L.OPT_SALES_TIP, true)
     Checkbox("treasureNotice", L.OPT_TREASURE, L.OPT_TREASURE_TIP, true)
+    Checkbox("undercutPopup", L.OPT_UNDERCUT_POPUP, L.OPT_UNDERCUT_POPUP_TIP, true)
     Checkbox("staleWarning", L.OPT_STALE, L.OPT_STALE_TIP, true)
     Checkbox("minimapHide", L.OPT_MINIMAP, L.OPT_MINIMAP_TIP, true, function()
         if ns.MinimapButton then ns.MinimapButton:Update() end

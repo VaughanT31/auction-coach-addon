@@ -23,6 +23,9 @@ local DEFAULTS = {
         -- Warn when the AH pays at least this much more than a vendor (copper).
         guardMinGain = 10 * 10000,
         treasureNotice = true,
+        -- A popup that fades away when one of your listings is undercut
+        -- (UI/UndercutToast.lua), never in combat or an instance.
+        undercutPopup = true,
         -- Deals tab: at least this far below the usual price, and at
         -- least this much profit after the AH cut (copper).
         dealMinDiscount = 0.3,

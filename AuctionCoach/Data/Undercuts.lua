@@ -87,6 +87,8 @@ function Undercuts:Observe(groupKey, key, otherMin, now)
         if IsOpen(r, now) and now >= r.p then
             if otherMin and otherMin < r.v then
                 r.u, r.by = now, otherMin
+                -- Your own realm group's listings only: the popup (UI/UndercutToast.lua).
+                if groupKey == ns.realmGroup then ns.Events:Fire("AC_UNDERCUT", key, otherMin, r.v) end
             else
                 r.ok = now
             end

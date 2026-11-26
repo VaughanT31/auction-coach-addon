@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.0
+
+- **Undercut popup:** when one of your listings is undercut, a small popup near the top of the screen names the item, the new lowest price and yours, then fades away after a few seconds. Several at once share one popup. It never shows in combat or inside a dungeon, raid, arena or battleground: it waits until you're out. Click it to close it early, or turn it off with **Undercut popup** in the options.
+- **Gold per hour window:** Session, History and By profession are now three tabs above the Start button, so your gold per hour for each gathering profession is one click away. The Stop button no longer overlaps History.
+- Ready for patch 12.1.7.
+
 ## 1.6.0
 
 - **Lumber shortfall:** on the Lumber tab, a recipe you can't make yet now says in its tooltip how much lumber one craft is short, across every lumber type it takes, and whether your Essence of Lumber covers it (each trades for 20 lumber of any type), or how much you'd still be short after trading.
