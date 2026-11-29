@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.1
+
+- **Back to Auction Coach from Blizzard's Auction House:** after switching to Blizzard view, the **Auction Coach** button that switches back was hidden behind the top of Blizzard's window. It now sits after the Buy, Sell and Auctions tabs at the bottom, like the tab at the mailbox, and moves along if another addon adds tabs. `/ac ah` also switches back.
+
 ## 1.8.0
 
 - **A new Auction House window:** Auction Coach now has its own Auction House, with a menu down the left: Today, Buy, Sell, Auctions, Shopping, Rules and Settings. It opens with the Auction House. **Blizzard view** at the bottom left switches to Blizzard's window, which gets an **Auction Coach** button to switch back. Your choice is remembered. Type `/ac ah` to open it too.

@@ -4,7 +4,7 @@
 
 When you open the Auction House, Auction Coach opens its own window in Blizzard's place, at the top left like Blizzard's. The menu down the left has **Today**, **Buy**, **Sell**, **Auctions**, **Shopping**, **Rules** and **Settings**.
 
-- **Blizzard view** at the bottom left switches to Blizzard's window, which gets an **Auction Coach** button to switch back. Your choice is remembered (turn that off in Settings).
+- **Blizzard view** at the bottom left switches to Blizzard's window, which gets an **Auction Coach** button after its Buy, Sell and Auctions tabs to switch back. Your choice is remembered (turn that off in Settings).
 - `/ac ah` opens it while the Auction House is open.
 - Drag it by its title to move it. Borders stay sharp at any UI scale and screen size.
 

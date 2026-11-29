@@ -142,12 +142,35 @@ local function HookBlizzard()
     end)
 end
 
+-- The switch button sits in Blizzard's tab row, after the last tab (Buy,
+-- Sell, Auctions, and any other addon's tabs), like the mailbox's tab. Up in
+-- the title bar it ended up behind Blizzard's frame art. Placed again each
+-- time, since other addons add their tabs later.
+local function PlaceSwitchButton()
+    local f = AuctionHouseFrame
+    if not (switchButton and f) then return end
+    local anchor
+    for _, tab in ipairs(type(f.Tabs) == "table" and f.Tabs or {}) do
+        if tab ~= switchButton and tab:IsShown() then
+            local right, best = tab:GetRight(), anchor and anchor:GetRight()
+            if not anchor or (right and best and right > best) then anchor = tab end
+        end
+    end
+    switchButton:ClearAllPoints()
+    if anchor then
+        switchButton:SetPoint("LEFT", anchor, "RIGHT", 6, 0)
+    else
+        switchButton:SetPoint("TOPLEFT", f, "BOTTOMLEFT", 280, -2)
+    end
+    switchButton:SetFrameStrata(f:GetFrameStrata())
+    switchButton:SetFrameLevel(math.min(f:GetFrameLevel() + 100, 9000))
+end
+
 local function MakeSwitchButton()
     HookBlizzard()
     if switchButton or not AuctionHouseFrame then return end
-    switchButton = Kit.Button(AuctionHouseFrame, L.AHW_SWITCH_TO_COACH, 130, 22, "primary")
-    switchButton:SetPoint("TOPRIGHT", AuctionHouseFrame, "TOPRIGHT", -28, -1)
-    switchButton:SetFrameLevel(AuctionHouseFrame:GetFrameLevel() + 20)
+    switchButton = Kit.Button(AuctionHouseFrame, L.AHW_SWITCH_TO_COACH, 130, 26, "primary")
+    PlaceSwitchButton()
     switchButton:SetScript("OnClick", function()
         SetView("coach")
         AHWindow:Open()
@@ -502,7 +525,10 @@ function AHWindow:ShowBlizzard()
     if window then window:Hide() end
     RestoreBlizzard()
     MakeSwitchButton()
-    if switchButton then switchButton:Show() end
+    if switchButton then
+        switchButton:Show()
+        PlaceSwitchButton()
+    end
 end
 
 function AHWindow:CloseAuctionHouse()
@@ -517,6 +543,8 @@ end
 ns.Events:On("AUCTION_HOUSE_SHOW", function()
     if not ns.db then return end
     MakeSwitchButton()
+    -- After Blizzard (and other addons) have set up the tabs.
+    C_Timer.After(0, PlaceSwitchButton)
     if WantCoachView() then
         -- After Blizzard's own OnShow has placed and filled its frame.
         C_Timer.After(0, function()
