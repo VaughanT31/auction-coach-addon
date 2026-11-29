@@ -113,19 +113,6 @@ end
 -- Selling
 -- ---------------------------------------------------------------------
 
-local SILVER = 100
--- Lowest listing this far below the usual price means the market crashed.
-local CRASHED_BELOW = 0.8
-
--- The AH only takes prices in whole silver.
-local function DownToSilver(copper)
-    return math.floor(copper / SILVER) * SILVER
-end
-
-local function UpToSilver(copper)
-    return math.ceil(copper / SILVER) * SILVER
-end
-
 -- What to do with an item and at what price. Returns {
 --   action       "POST" | "HOLD" (market crashed, posting now loses gold)
 --                | "VENDOR" (a vendor pays more, or a grey item: junk = true)
@@ -165,25 +152,12 @@ function Rules:SuggestPrice(key, link)
     }
     result.contested, result.undercutEvery = ns.Styles:Contested(result.competition, result.undercut)
 
-    -- Just under the lowest listing. Buyers take the cheapest first, so
-    -- matching it means waiting behind everyone else at that price.
-    local suggest = DownToSilver(lowest - 1)
-    if suggest < SILVER then suggest = math.max(SILVER, lowest) end
-
-    -- Below this, a vendor pays more than the AH after its cut.
-    local floor = vendor > 0 and UpToSilver(math.ceil(vendor / (1 - Util.AH_CUT))) or 0
-    if vendor > 0 and suggest <= floor then
-        result.action = "VENDOR"
-        return result
-    end
-
-    result.price = suggest
-    if result.usual and lowest < result.usual * CRASHED_BELOW then
-        result.action = "HOLD"
-    else
-        result.action = "POST"
-    end
-    return result
+    -- The price itself comes from the item's posting rule (Data/PostRules.lua).
+    -- The Default rule is the classic one: just under the lowest listing
+    -- (buyers take the cheapest first, so matching it means waiting behind
+    -- everyone else at that price), held back when the lowest is under 80%
+    -- of the usual price, and VENDOR when a vendor pays more.
+    return ns.PostRules:Apply(key, link, result, price)
 end
 
 -- Advice lines for an item link: { { text = "...", color = "info" }, ... },

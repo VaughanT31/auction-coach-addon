@@ -8,7 +8,11 @@ Log in on the renamed character. From 1.2.2 Auction Coach spots the rename itsel
 
 **Does it post or buy for me?**
 
-No, never. It only gives advice. Every click is yours.
+Never on its own. In the Auction House window, every buy, post and cancel is your click: **Post all** and **Cancel next undercut** do one item per click. On the Send Mail page, one click on **Send** sends your list, split into as many mails as it needs.
+
+**I'd rather use Blizzard's Auction House.**
+
+Click **Blizzard view** at the bottom left of Auction Coach's window. It's remembered, and the **Auction Coach** button on Blizzard's window switches back. The mailbox has **Blizzard inbox** and **Blizzard send** buttons the same way, and the option **Auction Coach inbox and send pages at the mailbox** turns them off.
 
 **It says my auction is the cheapest, but others are at the same price.**
 

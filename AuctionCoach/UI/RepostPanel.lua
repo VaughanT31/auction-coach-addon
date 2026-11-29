@@ -115,7 +115,8 @@ local function Post(item)
         end
     end
 
-    local duration = tonumber(ns.db.settings.repostDuration) or 2
+    -- The item's posting rule sets the duration, else the Settings default.
+    local duration = ns.PostRules.Duration(item.suggestion)
     local price = item.price
     local commodity = C_AuctionHouse.GetItemCommodityStatus(location) == Enum.ItemCommodityStatus.Commodity
     local quantity, fn, confirmFn, args

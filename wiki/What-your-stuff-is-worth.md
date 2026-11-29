@@ -27,6 +27,6 @@ Finished sessions count for the gathering profession most of their loot came fro
 
 ---
 
-Previous: [Today's Plan](Today-s-Plan.md) | [Wiki home](Home.md) | Next: [Selling and posting](Selling-and-posting.md)
+Previous: [Today's Plan](Today-s-Plan.md) | [Wiki home](Home.md) | Next: [The Auction House window](The-Auction-House-window.md)
 
 Didn't find your answer? Ask in the [CtrlShiftZed Discord](https://discord.gg/wz7fw6jM9Z).

@@ -6,6 +6,7 @@
 |---|---|
 | `/ac` | Open or close the Auction Coach window |
 | `/ac plan` | Open Today's Plan |
+| `/ac ah` | Open Auction Coach's Auction House window (the Auction House must be open) |
 | `/ac auctions` | See which of your auctions are undercut |
 | `/ac lumber` | See which lumber recipes are worth crafting |
 | `/ac accounting` | Where your gold comes from and goes |

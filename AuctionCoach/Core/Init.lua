@@ -79,7 +79,17 @@ local DEFAULTS = {
         lumberType = nil,
         minimapHide = false,
         minimapAngle = 200,
+        -- The Auction House window (UI/AH): "coach" or "blizzard", whether
+        -- switching views is remembered, the page it opens on, its size,
+        -- and a second click for big posts.
+        ahView = "coach",
+        ahRemember = true,
+        ahStartPage = "today",
+        ahScale = 1,
+        ahConfirmBig = true,
     },
+    -- Posting rules, account-wide (Data/PostRules.lua).
+    postRules = {},
     characters = {},
     warbank = {},
     guilds = {},

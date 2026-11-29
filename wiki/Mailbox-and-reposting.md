@@ -1,6 +1,6 @@
 # Mailbox and reposting
 
-*A searchable inbox, the repost list and sell lists for your other realms.*
+*A searchable inbox, sending many items at once, the repost list and sell lists for your other realms.*
 
 ### The inbox
 
@@ -9,9 +9,22 @@ At the mailbox, every mail is in one searchable list, with one click to collect 
 ![The Auction Coach inbox](https://ctrlshiftzed.com/assets/img/shots/ac-mailbox.webp)
 *The Auction Coach inbox*
 
+### Sending mail
+
+The **Send Mail** tab opens on Auction Coach's send page. **Blizzard send** swaps back, and the **Auction Coach** tab returns.
+
+1. **To:** type a name, or click the arrow for your characters on this realm and the people you sent to lately.
+2. **Add items:** your bags are listed by item with what they're worth, most first. Search, or filter by materials, gear or consumables. Click an item to add its biggest stack, Shift-click to add every stack, or **Add all shown**. Right-clicking an item in your bags adds it too.
+3. **Gold:** type an amount like `250` or `12g 50s`, and pick **Send gold** or **C.O.D.**
+4. Click **Send**.
+
+The list can hold more than one mail. Send splits it into mails of 12 stacks and sends them one after another, numbered (1/3), (2/3) and so on. Gold goes with the first mail. C.O.D. works when everything fits in one mail. The subject fills itself in from the items if you leave it empty, and the postage is shown before you send. If a mail can't go, for example the name is wrong, it stops and says why, and what's left stays in the list.
+
+Soulbound items aren't listed, because they can't be mailed.
+
 ### The repost list
 
-Items you post again and again, beside the Auction House (`/ac repost`). Each one posts with one click at Auction Coach's price, never under the floor you set.
+Items you post again and again, beside Blizzard's Auction House (`/ac repost`). Each one posts with one click at Auction Coach's price, never under the floor you set.
 
 - **Add items** from your bags, from items that expired or were cancelled, or from a group.
 - **Groups:** sets you switch on and off together.

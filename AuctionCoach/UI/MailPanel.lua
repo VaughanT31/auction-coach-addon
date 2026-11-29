@@ -1,7 +1,8 @@
 -- Auction Coach - the mailbox inbox.
 -- Covers Blizzard's inbox inside the mail window (its "Blizzard inbox"
 -- button swaps back, and the "Auction Coach" tab next to Send Mail
--- returns), with every mail in one list and a button per kind:
+-- returns), with every mail in one list and a button per kind. The Send
+-- Mail page has its own cover (MailSendPanel.lua), swapped from here too:
 --
 --  +-- Auction Coach mail ----------------------- [Blizzard inbox] x -+
 --  |  [ Search your mail                                          ]  |
@@ -651,15 +652,19 @@ local function BlizzardTitle(visible)
     end
 end
 
--- Ours shows while Blizzard's inbox page is up (not Send Mail) and ours is picked.
+-- Ours shows while ours is picked: the inbox over Blizzard's inbox page,
+-- the send page (MailSendPanel.lua) over its Send Mail page.
 local function Update()
     if not frame then return end
-    local show = (Enabled() and useOurs and InboxFrame:IsShown()) and true or false
-    frame:SetShown(show)
-    BlizzardTitle(not show)
-    tab:SetShown(Enabled() and true or false)
-    tab:SetActive(show)
-    PlaceOpenMail(show)
+    local enabled = Enabled() and true or false
+    local inbox = (enabled and useOurs and InboxFrame:IsShown()) and true or false
+    local send = (enabled and useOurs and SendMailFrame and SendMailFrame:IsShown()) and true or false
+    frame:SetShown(inbox)
+    if ns.MailSend then ns.MailSend:SetShown(send) end
+    BlizzardTitle(not (inbox or send))
+    tab:SetShown(enabled)
+    tab:SetActive(inbox or send)
+    PlaceOpenMail(inbox)
 end
 
 function MailPanel:ShowBlizzard()
@@ -669,8 +674,6 @@ end
 
 function MailPanel:ShowOurs()
     useOurs = true
-    -- From Send Mail, go back to the inbox page first.
-    if not InboxFrame:IsShown() and _G.MailFrameTab1 then _G.MailFrameTab1:Click() end
     Update()
 end
 
@@ -680,6 +683,10 @@ ns.Events:On("MAIL_SHOW", function()
         Build()
         InboxFrame:HookScript("OnShow", Update)
         InboxFrame:HookScript("OnHide", Update)
+        if SendMailFrame then
+            SendMailFrame:HookScript("OnShow", Update)
+            SendMailFrame:HookScript("OnHide", Update)
+        end
     end
     useOurs = true
     SetStatus("")

@@ -32,6 +32,6 @@ When an auction sells, a chat line says so. The game doesn't say how many of a s
 
 ---
 
-Previous: [What your stuff is worth](What-your-stuff-is-worth.md) | [Wiki home](Home.md) | Next: [Deals and shopping](Deals-and-shopping.md)
+Previous: [The Auction House window](The-Auction-House-window.md) | [Wiki home](Home.md) | Next: [Deals and shopping](Deals-and-shopping.md)
 
 Didn't find your answer? Ask in the [CtrlShiftZed Discord](https://discord.gg/wz7fw6jM9Z).

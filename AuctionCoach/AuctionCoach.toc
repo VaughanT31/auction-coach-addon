@@ -2,7 +2,7 @@
 ## Title: Auction Coach
 ## Notes: Plain-English Auction House advice: what your stuff is worth and what to sell.
 ## Author: CtrlShift_Zed
-## Version: 1.7.0
+## Version: 1.8.0
 ## Category: CtrlShift_Zed
 ## SavedVariables: AuctionCoachDB
 ## OptionalDeps: AuctionCoach_Data
@@ -39,6 +39,7 @@ Data\Ledger.lua
 Data\Renames.lua
 Data\LumberRecipes.lua
 Data\Lumber.lua
+Data\PostRules.lua
 
 Scan\FullScan.lua
 Scan\ItemCheck.lua
@@ -81,11 +82,21 @@ UI\GoldHistoryWindow.lua
 UI\PostHelper.lua
 UI\ShoppingPanel.lua
 UI\MailPanel.lua
+UI\MailSendPanel.lua
 UI\RepostPanel.lua
 UI\SellListPanel.lua
 UI\VendorGuard.lua
 UI\ShareWindow.lua
 UI\Options.lua
 UI\MinimapButton.lua
+UI\AH\Kit.lua
+UI\AH\Window.lua
+UI\AH\TodayPage.lua
+UI\AH\BuyPage.lua
+UI\AH\SellPage.lua
+UI\AH\AuctionsPage.lua
+UI\AH\ShoppingPage.lua
+UI\AH\RulesPage.lua
+UI\AH\SettingsPage.lua
 
 API.lua

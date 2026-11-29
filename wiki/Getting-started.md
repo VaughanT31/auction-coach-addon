@@ -14,7 +14,7 @@ Auction Coach tells you, in plain English, what your stuff is worth, what to sel
 
 ### First steps
 
-1. **Open the Auction House once.** Auction Coach scans it, and the advice starts straight away.
+1. **Open the Auction House once.** Auction Coach scans it, and the advice starts straight away. The Auction House opens on Auction Coach's own window; **Blizzard view** at the bottom left switches back. See [The Auction House window](The-Auction-House-window.md).
 2. Type `/ac` or click the minimap button to open the window.
 3. Start with **Today**, the plan tab. See [Today's Plan](Today-s-Plan.md).
 4. Open your bank and Warband Bank once on each character, so **My Stuff** can count what you own.

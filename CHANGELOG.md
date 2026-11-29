@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.8.0
+
+- **A new Auction House window:** Auction Coach now has its own Auction House, with a menu down the left: Today, Buy, Sell, Auctions, Shopping, Rules and Settings. It opens with the Auction House. **Blizzard view** at the bottom left switches to Blizzard's window, which gets an **Auction Coach** button to switch back. Your choice is remembered. Type `/ac ah` to open it too.
+- **Buy:** search with recent searches and favourites, categories down the left, and every result marked Deal, Fair, Pricey or Pushed against its usual price, with sales a day. Pick an item to see its listings, usual prices and a Buy button. Materials are quoted first (Buy, then Confirm), and the Max button fills in as many as you can afford. **Filters** hides rarities you don't want, like grey items, or shows only items you can use or from this expansion, and is remembered. Click a column title to sort by it, and again to flip the order. The WoW Token shows its current price, with a button to buy it in Blizzard's window.
+- **Sell:** your bags grouped Post now, Hold, Vendor, Destroy and No price yet. The picked item's price comes from its posting rule, with the reason in plain English, the deposit, what you get after the cut, and where your auction lands among the current listings. **Post all** posts the next ready item, one click each.
+- **Auctions:** your listings with Cheapest, Undercut or Tied, sold so far and time left, filters, totals, a Cancel button on each row and **Cancel next undercut**.
+- **Shopping:** your shopping lists with what you need, what you have across characters, your max price and the lowest price now. Buy opens the item with the quantity filled in.
+- **Today:** the steps from Today's Plan you can do at the Auction House, with a Go button that opens each one.
+- **Posting rules:** the new Rules page sets how items are priced: which items a rule applies to (category, quality, item level, or items you pick), where the price starts, how much to undercut, a floor and a ceiling, what to do under the floor, the duration, how many to keep and how many per auction. Rules are checked from the top. **Try it** explains exactly what happens to any item in your bags. The Default rule prices just like before, so nothing changes until you add rules. The Sell page, Today's Plan, the repost list and the post helper all follow your rules.
+- **Send Mail page:** the mailbox's Send Mail page now has an Auction Coach view too, next to the inbox. Pick who it's for from your characters on this realm or people you sent to lately. Your bags are listed by item with what each is worth, with a search and a filter (materials, gear, consumables). Click an item to add a stack, Shift-click to add every stack, or **Add all shown**. Right-clicking a bag item adds it too. The list can hold more than one mail: Send splits it into mails of 12 stacks and sends them one after another, numbering the subjects. Gold or C.O.D., postage and an automatic subject are included. **Blizzard send** swaps back.
+- **Ask before big posts:** a post over 10,000 gold, or under half the usual price, takes a second click. Turn it off in Settings.
+- Borders and lines in the new window are snapped to whole screen pixels, so they stay sharp and even at any UI scale and screen size.
+
 ## 1.7.0
 
 - **Undercut popup:** when one of your listings is undercut, a small popup near the top of the screen names the item, the new lowest price and yours, then fades away after a few seconds. Several at once share one popup. It never shows in combat or inside a dungeon, raid, arena or battleground: it waits until you're out. Click it to close it early, or turn it off with **Undercut popup** in the options.
