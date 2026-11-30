@@ -638,7 +638,11 @@ function Page:OnShow(arg)
         state.price, state.quantity, state.duration = nil, nil, nil
         Build()
         local entry = state.items[arg.key]
-        if entry then self:LookUp(entry) end
+        if entry then
+            self:LookUp(entry)
+        elseif arg.fromBag then
+            Status(L.AHW_SELL_NOT_LISTED, C.warn)
+        end
     end
 end
 

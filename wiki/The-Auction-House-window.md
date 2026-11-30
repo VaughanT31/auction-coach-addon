@@ -24,7 +24,7 @@ The **WoW Token** category shows the token's current price, with a button to buy
 
 ### Sell
 
-Your bags, grouped **Post now**, **Hold**, **Vendor**, **Destroy** and **No price yet**. Pick an item to see:
+Your bags, grouped **Post now**, **Hold**, **Vendor**, **Destroy** and **No price yet**. Pick an item, or right-click it in your bags, to see:
 
 - the price from its posting rule, with the reason in plain English,
 - the deposit and what you get after the AH cut,

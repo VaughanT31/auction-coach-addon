@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.3
+
+- **Blizzard view looked broken:** switching to Blizzard's Auction House after using Auction Coach's could show huge grey bars across the screen and Blizzard's window without its frame. Blizzard's window is now moved out of sight while ours is open, instead of shrunk, so it comes back exactly as it was.
+- **Right-click to sell:** right-clicking an item in your bags at the Auction House opens it on Auction Coach's Sell page, ready to post, like it does on Blizzard's.
+
 ## 1.8.2
 
 - **Shopping quantities:** what you buy at the Auction House goes to your mailbox, and the shopping list didn't count it until you opened the mailbox, so Buy asked for the full amount again. Purchases now count straight away. The quantity box on the Buy page also always shows the amount Shopping sent over, even if you'd typed in it before.

@@ -95,24 +95,78 @@ C_Timer.NewTicker(0.5, function() if #queue > 0 then Pump() end end)
 -- Blizzard's frame
 -- ---------------------------------------------------------------------
 
+-- Blizzard's frame has to stay shown (hiding it closes the Auction House),
+-- so while ours is up it's made invisible and moved far off screen. It used
+-- to be shrunk instead, but Blizzard sizes some of its own lines by the
+-- screen pixel, and lines sized while shrunk came back huge.
+local OFFSCREEN = -20000
+local moving = false       -- our own SetPoint calls, not Blizzard's
+local movePending = false
+local pointHooked = false
+
+local function MoveAway(f)
+    moving = true
+    f:ClearAllPoints()
+    f:SetPoint("TOPRIGHT", UIParent, "TOPLEFT", OFFSCREEN, 0)
+    moving = false
+end
+
+-- Where Blizzard put its frame, to put it back there (and to open ours there).
+local function Capture(f)
+    local points = {}
+    for i = 1, f:GetNumPoints() or 0 do
+        local p = { f:GetPoint(i) }
+        if p[4] == OFFSCREEN then return end -- ours, not Blizzard's
+        points[i] = p
+    end
+    if #points == 0 then return end
+    saved.points = points
+    saved.left, saved.top = f:GetLeft(), f:GetTop()
+end
+
 local function HideBlizzard()
     local f = AuctionHouseFrame
     if not f or blizzardHidden then return end
-    saved = { scale = f:GetScale(), alpha = f:GetAlpha(), mouse = f:IsMouseEnabled() }
+    saved = { alpha = f:GetAlpha(), mouse = f:IsMouseEnabled() }
+    Capture(f)
     f:SetAlpha(0)
-    f:SetScale(0.001)
     f:EnableMouse(false)
     blizzardHidden = true
+    MoveAway(f)
+    if not pointHooked then
+        pointHooked = true
+        -- Blizzard places its panels itself (on open, or when another panel
+        -- opens): note the new spot and move it away again, once all of its
+        -- points are set.
+        hooksecurefunc(f, "SetPoint", function(self)
+            if not blizzardHidden or moving or movePending then return end
+            movePending = true
+            C_Timer.After(0, function()
+                movePending = false
+                if blizzardHidden then
+                    Capture(self)
+                    MoveAway(self)
+                end
+            end)
+        end)
+    end
 end
 
 local function RestoreBlizzard()
     local f = AuctionHouseFrame
     if not f or not blizzardHidden then return end
-    f:SetScale(saved and saved.scale or 1)
+    blizzardHidden = false
+    moving = true
+    f:ClearAllPoints()
+    local points = saved and saved.points
+    if points then
+        for _, p in ipairs(points) do f:SetPoint(unpack(p)) end
+    else
+        f:SetPoint("TOPLEFT", UIParent, "TOPLEFT", 16, -116)
+    end
+    moving = false
     f:SetAlpha(saved and saved.alpha or 1)
     f:EnableMouse(saved == nil or saved.mouse)
-    blizzardHidden = false
-    -- Its lines (the Auction Coach button) at the real size again.
     Kit.Resnap()
 end
 
@@ -140,6 +194,16 @@ local function HookBlizzard()
     AuctionHouseFrame:HookScript("OnShow", function()
         if ns.db and WantCoachView() then HideBlizzard() end
     end)
+    -- Right-clicking a bag item at the Auction House hands it to Blizzard's
+    -- (hidden) sell tab. With our window up, open it on our Sell page too.
+    if AuctionHouseFrame.SetPostItem then
+        hooksecurefunc(AuctionHouseFrame, "SetPostItem", function(_, itemLocation)
+            if not (window and window:IsShown()) or not itemLocation then return end
+            local ok, link = pcall(C_Item.GetItemLink, itemLocation)
+            local key = ok and link and Util.ItemKeyFromLink(link)
+            if key then AHWindow:Show("sell", { key = key, fromBag = true }) end
+        end)
+    end
 end
 
 -- The switch button sits in Blizzard's tab row, after the last tab (Buy,
@@ -283,14 +347,18 @@ local function Create()
     else
         -- Where Blizzard's Auction House opens: its top left corner.
         local f = AuctionHouseFrame
-        local left, top = f and f:GetLeft(), f and f:GetTop()
-        if left and top then
+        local left, top
+        if blizzardHidden then
+            left, top = saved and saved.left, saved and saved.top
+        elseif f then
+            left, top = f:GetLeft(), f:GetTop()
+        end
+        if left and top and left > -1000 then
             -- Offsets are in this window's own scale (the Size setting).
+            -- Blizzard's frame sits on UIParent, so its offsets times its
+            -- scale are UIParent's.
             local scale = math.max(0.6, math.min(1.5, tonumber(s.ahScale) or 1))
-            -- Blizzard's frame may already be shrunk away: use its real scale.
-            -- It sits on UIParent, so its offsets times its scale are UIParent's.
-            local own = (blizzardHidden and saved and saved.scale) or f:GetScale()
-            local ratio = own / scale
+            local ratio = f:GetScale() / scale
             window:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", left * ratio, top * ratio)
         else
             window:SetPoint("TOPLEFT", UIParent, "TOPLEFT", 16, -116)
