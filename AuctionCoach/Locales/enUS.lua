@@ -1306,6 +1306,7 @@ L.AHW_QUOTE_HIGHER = "The price went up: %s for all, more than the %s shown. Con
 L.AHW_PRICE_GONE = "Those listings are gone. Pick the item again for fresh prices."
 L.AHW_BOUGHT = "Bought %d."
 L.AHW_BOUGHT_ONE = "Bought."
+L.AHW_BOUGHT_ITEM = "Bought %d %s."
 L.AHW_BUY_FAILED = "The purchase didn't go through."
 L.AHW_FILTERS = "Filters"
 L.AHW_FILTERS_N = "Filters (%d)"

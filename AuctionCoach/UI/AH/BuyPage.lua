@@ -101,6 +101,8 @@ local function Name(row)
     if (row.itemKey.itemLevel or 0) > 0 and info.isEquipment then
         name = name .. " (" .. row.itemKey.itemLevel .. ")"
     end
+    local star = not info.isPet and Kit.QualityMarkup(row.itemKey.itemID)
+    if star then name = name .. " " .. star end
     local q = info.quality and ITEM_QUALITY_COLORS and ITEM_QUALITY_COLORS[info.quality]
     return name, q and { q.r, q.g, q.b, 1 } or C.text
 end
@@ -269,13 +271,16 @@ function Page:Select(row)
         ClearDetail()
         state.selected = row
         state.quantity = row.wantQuantity or 1
+        state.qtyShown = nil
+        state.returnTo = nil
     end
     SearchListings(row)
     self:Refresh()
 end
 
--- Opens one item straight away, from another page: arg = { key, quantity }.
-function Page:OpenItem(key, quantity)
+-- Opens one item straight away, from another page: arg = { key, quantity,
+-- from }. With from, buying it goes back to that page once enough is bought.
+function Page:OpenItem(key, quantity, from)
     local itemKey
     local species, level = key:match("^p:(%d+):(%d+)")
     if species then
@@ -299,6 +304,7 @@ function Page:OpenItem(key, quantity)
     state.searching = false
     ClearDetail()
     self:Select(row)
+    state.returnTo = from
 end
 
 local function OnBrowse(added)
@@ -407,7 +413,8 @@ function Page:Buy()
         elseif not b then
             local quantity = math.max(1, tonumber(state.quantity) or 1)
             local expected = CommodityTotal(quantity)
-            state.buy = { stage = "quote", itemID = row.itemKey.itemID, quantity = quantity, expected = expected }
+            state.buy = { stage = "quote", itemID = row.itemKey.itemID, quantity = quantity, expected = expected,
+                          key = row.key }
             C_AuctionHouse.StartCommoditiesPurchase(row.itemKey.itemID, quantity)
             AHWindow:Status(self.status, L.AHW_QUOTING)
         end
@@ -417,7 +424,7 @@ function Page:Buy()
         if GetMoney() < a.price then
             return AHWindow:Status(self.status, L.AHW_NOT_ENOUGH_GOLD, C.bad)
         end
-        state.buy = { stage = "buying", auctionID = a.auctionID }
+        state.buy = { stage = "buying", auctionID = a.auctionID, key = row.key, quantity = a.quantity or 1 }
         C_AuctionHouse.PlaceBid(a.auctionID, a.price)
         AHWindow:Status(self.status, L.AHW_BUYING)
     end
@@ -452,11 +459,38 @@ ns.Events:On("COMMODITY_PRICE_UNAVAILABLE", function()
     Page:Refresh()
 end)
 
+-- After a purchase: count it as in the mailbox, and when the item was
+-- opened from another page (Shopping), go back there once enough is bought.
+local function AfterPurchase(b, message)
+    if not b then return end
+    if ns.Inventory and ns.Inventory.AddBought then ns.Inventory:AddBought(b.key, b.quantity or 1) end
+    local back, row = state.returnTo, state.selected
+    if not back then return end
+    if row and row.isCommodity == false and row.wantQuantity then
+        -- Gear and pets: one listing per click, back when all are bought.
+        row.wantQuantity = row.wantQuantity - (b.quantity or 1)
+        if row.wantQuantity > 0 then return end
+    end
+    state.returnTo = nil
+    C_Timer.After(0.5, function()
+        if AHWindow:IsShown() and AHWindow:Current() == "buy" then
+            AHWindow:Show(back, { message = message })
+        end
+    end)
+end
+
+local function BoughtText(n)
+    local row = state.selected
+    local name = row and Name(row) or ""
+    return L.AHW_BOUGHT_ITEM:format(n or 1, name)
+end
+
 ns.Events:On("COMMODITY_PURCHASE_SUCCEEDED", function()
     local b = state.buy
     state.buy = nil
     if Page.status and b then AHWindow:Status(Page.status, L.AHW_BOUGHT:format(b.quantity or 0), C.good) end
     if state.selected then SearchListings(state.selected) end
+    AfterPurchase(b, b and BoughtText(b.quantity))
     Page:Refresh()
 end)
 
@@ -472,6 +506,7 @@ ns.Events:On("AUCTION_HOUSE_PURCHASE_COMPLETED", function(_, auctionID)
     state.buy = nil
     if Page.status then AHWindow:Status(Page.status, L.AHW_BOUGHT_ONE, C.good) end
     if state.selected then SearchListings(state.selected) end
+    AfterPurchase(b, BoughtText(b.quantity))
     Page:Refresh()
 end)
 
@@ -776,6 +811,7 @@ function Page:Create(frame, foot)
     side.qty:SetScript("OnTextChanged", function(box, user)
         if not user then return end
         state.quantity = tonumber(box:GetText()) or 0
+        state.qtyShown = state.quantity
         if state.buy and state.buy.stage ~= "buying" then Page:CancelBuy() end
         Page:RefreshSide()
     end)
@@ -931,7 +967,12 @@ function Page:RefreshSide()
         side.qtyLabel:Show()
         side.qty:Show()
         side.max:Show()
-        if not side.qty:HasFocus() then side.qty:SetText(tostring(state.quantity or 1)) end
+        -- Typing keeps what's typed; a quantity set by the page (another
+        -- item, Max, Shopping's Buy) always replaces the box, focused or not.
+        if state.qtyShown ~= state.quantity then
+            side.qty:SetText(tostring(state.quantity or 1))
+            state.qtyShown = state.quantity
+        end
         local quantity = math.max(0, tonumber(state.quantity) or 0)
         local total, available, short = CommodityTotal(quantity)
         if b and b.total then total = b.total end
@@ -1014,7 +1055,7 @@ end
 
 function Page:OnShow(arg)
     if type(arg) == "table" and arg.key then
-        self:OpenItem(arg.key, arg.quantity)
+        self:OpenItem(arg.key, arg.quantity, arg.from)
     end
 end
 

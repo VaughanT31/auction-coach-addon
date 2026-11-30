@@ -93,7 +93,12 @@ function Page:Create(frame, foot)
             return itemID and ns.Compat.GetItemIconByID(itemID) or "Interface\\Icons\\INV_Box_PetCarrier_01"
         end,
         cell = function(item, col)
-            if col == "name" then return Util.NamedLink(item.key) or L.ITEM_LOADING end
+            if col == "name" then
+                local name = Util.NamedLink(item.key)
+                if not name then return L.ITEM_LOADING end
+                local star = Kit.QualityMarkup(Util.ItemIDFromKey(item.key))
+                return star and (name .. " " .. star) or name
+            end
             local left, have = Need(item)
             if col == "need" then return item.need and Kit.Number(item.need) or "-", item.need and C.text or C.faint end
             if col == "have" then return have and Kit.Number(have) or Kit.Number(ns.Inventory:GetCount(item.key)), C.dim end
@@ -158,7 +163,17 @@ end
 
 function Page:Open(item)
     local left = Need(item)
-    AHWindow:Show("buy", { key = item.key, quantity = left or 1 })
+    AHWindow:Show("buy", { key = item.key, quantity = left or 1, from = "shopping" })
+end
+
+-- Back from the Buy page after a purchase: say what was bought.
+function Page:OnShow(arg)
+    if not self.status then return end
+    if type(arg) == "table" and arg.message then
+        AHWindow:Status(self.status, arg.message, C.good)
+    else
+        AHWindow:Status(self.status, L.AHW_SHOP_HAVE_NOTE)
+    end
 end
 
 function Page:Refresh()

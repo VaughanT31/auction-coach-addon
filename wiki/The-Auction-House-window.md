@@ -15,7 +15,7 @@ The steps from [Today's Plan](Today-s-Plan.md) you can do at the Auction House: 
 ### Buy
 
 1. **Search** by name, or pick a category on the left. Click an open category again to close it. Your recent searches and favourites sit under the search box.
-2. Every result is marked **Deal**, **Fair**, **Pricey** or **Pushed** against its usual price, with how many are listed and sell a day.
+2. Every result is marked **Deal**, **Fair**, **Pricey** or **Pushed** against its usual price, with how many are listed and sell a day. Crafted items and reagents show their quality star after the name.
 3. **Click a column title** (Item, Lowest, vs usual, Listed, Per day, Coach) to sort by it, and again to flip the order.
 4. **Filters** hides rarities you don't want, like grey items, or shows only items you can use or from this expansion. It's remembered.
 5. Pick an item to see its listings and usual prices. For materials, type how many (**Max** fills in as many as you can afford), click **Buy**, then **Confirm** once the total is in. Gear and pets are bought one listing at a time.
@@ -38,7 +38,7 @@ Your listings with **Cheapest**, **Undercut** or **Tied**, sold so far and time 
 
 ### Shopping
 
-Your shopping lists with what you still need, what you have across your characters, your max price and the lowest price now. **Buy** opens the item on the Buy page with the quantity filled in.
+Your shopping lists with what you still need, what you have across your characters, your max price and the lowest price now. **Buy** opens the item on the Buy page with the quantity filled in, and comes back to Shopping once it's bought (for gear and pets, once you have as many as you need). What you buy counts straight away, even while it's still in your mailbox.
 
 ### Rules
 

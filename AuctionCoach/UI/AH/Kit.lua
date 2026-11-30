@@ -183,6 +183,52 @@ function Kit.Number(n)
     return BreakUpLargeNumbers and BreakUpLargeNumbers(n) or tostring(n)
 end
 
+-- The game's crafting quality icon for an item (Midnight's silver and gold
+-- stars, or the older tiers) as text markup, or nil for items without one.
+local qualityCache = {}
+
+local function AtlasMarkup(atlas, size)
+    if type(atlas) == "string" and C_Texture and C_Texture.GetAtlasInfo and C_Texture.GetAtlasInfo(atlas) then
+        return CreateAtlasMarkup(atlas, size, size)
+    end
+end
+
+local function Try(fn, ...)
+    if not fn then return nil end
+    local ok, result = pcall(fn, ...)
+    return ok and result or nil
+end
+
+function Kit.QualityMarkup(itemID, size)
+    if not itemID or not C_TradeSkillUI then return nil end
+    local cached = qualityCache[itemID]
+    if cached ~= nil then return cached or nil end
+    size = size or 14
+    local markup
+    for _, get in ipairs({ C_TradeSkillUI.GetItemReagentQualityInfo or false, C_TradeSkillUI.GetItemCraftedQualityInfo or false }) do
+        local info = get and Try(get, itemID)
+        if type(info) == "table" then
+            markup = AtlasMarkup(info.iconSmall, size) or AtlasMarkup(info.iconChat, size)
+                or AtlasMarkup(info.iconInventory, size)
+            if markup then break end
+        end
+    end
+    if not markup then
+        local q = Try(C_TradeSkillUI.GetItemReagentQualityByItemInfo, itemID)
+            or Try(C_TradeSkillUI.GetItemCraftedQualityByItemInfo, itemID)
+        if type(q) == "number" then
+            markup = AtlasMarkup("Professions-Icon-Quality-Tier" .. q .. "-Small", size)
+                or AtlasMarkup("Professions-ChatIcon-Quality-Tier" .. q, size)
+        end
+    end
+    -- Remember "none" only once the item has loaded: before that the game
+    -- may not know its quality yet.
+    if markup or (C_Item and C_Item.IsItemDataCachedByID and C_Item.IsItemDataCachedByID(itemID)) then
+        qualityCache[itemID] = markup or false
+    end
+    return markup
+end
+
 -- ---------------------------------------------------------------------
 -- Buttons
 -- ---------------------------------------------------------------------

@@ -92,10 +92,23 @@ function Inventory:ScanWarbandGold()
     end
 end
 
+-- Auction House purchases go to the mailbox, which is only read when it's
+-- opened. Until then they're counted here, so the shopping list's "have"
+-- (and "need") count them straight away.
+function Inventory:AddBought(key, count)
+    if not key or not count or count <= 0 then return end
+    local char = GetChar()
+    char.boughtInMail = char.boughtInMail or {}
+    char.boughtInMail[key] = (char.boughtInMail[key] or 0) + count
+    Changed()
+end
+
 function Inventory:ScanMail()
     local char = GetChar()
     local mail = char.inventory.mail
     wipe(mail)
+    -- The mailbox itself now says what's in it, purchases included.
+    char.boughtInMail = nil
     local numItems = GetInboxNumItems()
     -- Gold waiting in the mailbox (sales, mostly), for Today's Plan.
     local gold = 0
@@ -222,6 +235,7 @@ function Inventory:GetTotals()
                 AddLocation(charKey, loc, char.inventory[loc])
             end
         end
+        if char.boughtInMail then AddLocation(charKey, "mail", char.boughtInMail) end
     end
     AddLocation("warband", "bank", ns.db.warbank)
 

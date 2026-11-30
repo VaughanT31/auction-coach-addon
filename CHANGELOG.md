@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.2
+
+- **Shopping quantities:** what you buy at the Auction House goes to your mailbox, and the shopping list didn't count it until you opened the mailbox, so Buy asked for the full amount again. Purchases now count straight away. The quantity box on the Buy page also always shows the amount Shopping sent over, even if you'd typed in it before.
+- **Back to Shopping after buying:** an item opened from the Shopping page goes back to Shopping once it's bought (for gear and pets, once you've bought as many as you needed), and says what you bought.
+- **Quality stars:** the Buy and Shopping pages show an item's crafting quality (the silver or gold star) after its name, so you don't have to hover to see it.
+
 ## 1.8.1
 
 - **Back to Auction Coach from Blizzard's Auction House:** after switching to Blizzard view, the **Auction Coach** button that switches back was hidden behind the top of Blizzard's window. It now sits after the Buy, Sell and Auctions tabs at the bottom, like the tab at the mailbox, and moves along if another addon adds tabs. `/ac ah` also switches back.
