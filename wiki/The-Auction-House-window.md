@@ -14,7 +14,7 @@ The steps from [Today's Plan](Today-s-Plan.md) you can do at the Auction House: 
 
 ### Buy
 
-1. **Search** by name, or pick a category on the left. Click an open category again to close it. Your recent searches and favourites sit under the search box.
+1. **Search** by name, or pick a category on the left. Click an open category again to close it. Shift-click an item in your bags or a link in chat to search for it. Your recent searches and favourites sit under the search box.
 2. Every result is marked **Deal**, **Fair**, **Pricey** or **Pushed** against its usual price, with how many are listed and sell a day. Crafted items and reagents show their quality star after the name.
 3. **Click a column title** (Item, Lowest, vs usual, Listed, Per day, Coach) to sort by it, and again to flip the order.
 4. **Filters** hides rarities you don't want, like grey items, or shows only items you can use or from this expansion. It's remembered.

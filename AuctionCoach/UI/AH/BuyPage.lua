@@ -925,7 +925,10 @@ function Page:RefreshSide()
     end
     side.placeholder:SetShown(not shown)
     side.cancel:Hide()
-    side.qty:Hide()
+    -- Hiding an edit box drops its focus, and this runs on every keystroke in
+    -- it: only hide the quantity box when it really goes away (1.8.3 lost the
+    -- focus after each digit).
+    if not (row and row.isCommodity) then side.qty:Hide() end
     side.qtyLabel:Hide()
     side.max:Hide()
     side.token:SetShown(state.token and true or false)
@@ -1057,6 +1060,39 @@ function Page:OnShow(arg)
     if type(arg) == "table" and arg.key then
         self:OpenItem(arg.key, arg.quantity, arg.from)
     end
+end
+
+-- Shift-click an item (bags, chat, a tooltip link) while the Buy page is up
+-- to search for it, like Blizzard's Buy tab. Not while typing in chat or
+-- another box: then the link goes there as usual.
+local function LinkName(link)
+    local itemID = tonumber(link:match("|Hitem:(%d+)"))
+    local name = itemID and C_Item and C_Item.GetItemNameByID and C_Item.GetItemNameByID(itemID)
+    if not name then
+        name = link:match("|h%[(.-)%]|h")
+        name = name and name:gsub("|A.-|a", ""):gsub("|T.-|t", "")
+    end
+    return name and strtrim(name) ~= "" and strtrim(name) or nil
+end
+
+if HandleModifiedItemClick then
+    hooksecurefunc("HandleModifiedItemClick", function(link)
+        if type(link) ~= "string" or not (link:find("|Hitem:") or link:find("|Hbattlepet:")) then return end
+        if not IsShiftKeyDown() or IsAltKeyDown() or IsControlKeyDown() then return end
+        if not (AHWindow:IsShown() and AHWindow:Current() == "buy" and Page.box) then return end
+        local focus = GetCurrentKeyBoardFocus and GetCurrentKeyBoardFocus()
+        if focus and focus ~= Page.box then return end
+        if ChatEdit_GetActiveWindow and ChatEdit_GetActiveWindow() then return end
+        local name = LinkName(link)
+        if not name then return end
+        Page.box:SetText(name)
+        Page.box:ClearFocus()
+        Page:Search(name, nil)
+        -- Shift on a stack in the bags also opens Blizzard's split box: close it.
+        C_Timer.After(0, function()
+            if StackSplitFrame and StackSplitFrame:IsShown() then StackSplitFrame:Hide() end
+        end)
+    end)
 end
 
 AHWindow:Register(Page)

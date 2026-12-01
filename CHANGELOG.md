@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.4
+
+- **Shift-click to search:** on the Buy page, Shift-click an item in your bags or a link in chat to search for it, like Blizzard's Buy tab.
+- **Typing a quantity:** the quantity box on the Buy page lost its focus after each digit, so you had to click it again for the next one. You can now type the whole number.
+
 ## 1.8.3
 
 - **Blizzard view looked broken:** switching to Blizzard's Auction House after using Auction Coach's could show huge grey bars across the screen and Blizzard's window without its frame. Blizzard's window is now moved out of sight while ours is open, instead of shrunk, so it comes back exactly as it was.
