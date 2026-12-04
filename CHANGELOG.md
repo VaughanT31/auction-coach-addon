@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.5
+
+- **Shopping counted bought items twice:** a list's count is already what you still need to buy (Patron Planner and the recipe button take off what you have), but the Shopping page took off what you have again. After buying, the bought items came off the count and were added to Have, so it could say *You have enough* while you were still short. The count is now used as it is, and Have is shown for information.
+- **Count the warband bank:** a new setting on the Settings page (Shopping) and in the options. Turn it off if your crafts, such as patron orders, don't take materials from the warband bank. Have, materials added from a recipe and Patron Planner's counts then leave it out, so you buy enough.
+
 ## 1.8.4
 
 - **Shift-click to search:** on the Buy page, Shift-click an item in your bags or a link in chat to search for it, like Blizzard's Buy tab.

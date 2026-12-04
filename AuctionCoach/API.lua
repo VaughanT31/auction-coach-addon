@@ -20,6 +20,9 @@
 --                                            (copper) and who asked ("Patron
 --                                            Planner"); true when added
 --   AuctionCoachAPI.RemoveFromShoppingList(item)   true when it was there
+--   AuctionCoachAPI.CountsWarbandBank()      false when the player wants the
+--                                            warband bank left out of what
+--                                            they own (Patron Planner follows it)
 
 local _, ns = ...
 local Util = ns.Util
@@ -98,6 +101,12 @@ function API.AddToShoppingList(item, count, maxPrice, note)
     local key, link = KeyFor(item)
     if not key or type(maxPrice) ~= "number" or maxPrice <= 0 then return false end
     return ns.Shopping:Add(key, maxPrice, link, count, note)
+end
+
+-- False when the player has turned off "Count the warband bank", so other
+-- addons can leave the warband bank out of what the player owns (1.8.5).
+function API.CountsWarbandBank()
+    return ns.Shopping.CountsWarband()
 end
 
 function API.RemoveFromShoppingList(item)

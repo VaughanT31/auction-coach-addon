@@ -40,6 +40,8 @@ Your listings with **Cheapest**, **Undercut** or **Tied**, sold so far and time 
 
 Your shopping lists with what you still need, what you have across your characters, your max price and the lowest price now. **Buy** opens the item on the Buy page with the quantity filled in, and comes back to Shopping once it's bought (for gear and pets, once you have as many as you need). What you buy counts straight away, even while it's still in your mailbox.
 
+**Need** is how many you still have to buy: whoever added the item already took off what you had, and it goes down as you buy. **Have** is there for information. If your crafts don't use what's in your Warband Bank (crafting orders don't always take materials from it), turn off **Count the warband bank** in Settings, so Have, materials added from a recipe and Patron Planner's counts leave it out.
+
 ### Rules
 
 Posting rules decide how items are priced. Rules are checked from the top, and the first one that fits an item is used. **Default** is always last, and prices just like before, so nothing changes until you add rules.
@@ -54,7 +56,7 @@ Each rule sets:
 
 ### Settings
 
-The window's size and start page, whether to remember Blizzard view, the price and posting options, and the popups.
+The window's size and start page, whether to remember Blizzard view, the price and posting options, the popups, and **Count the warband bank** for shopping.
 
 ---
 

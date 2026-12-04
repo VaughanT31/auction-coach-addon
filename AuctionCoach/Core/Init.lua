@@ -44,6 +44,9 @@ local DEFAULTS = {
         shoppingAlerts = true,
         -- The shopping list beside the AH when it opens (UI/ShoppingPanel.lua).
         shoppingPanel = true,
+        -- Whether the warband bank counts as yours for shopping: Have, recipe
+        -- materials and Patron Planner's counts (Data/Shopping.lua).
+        shopCountWarband = true,
         -- The click that adds an item link to the shopping list: alt, ctrlalt,
         -- shiftalt, ctrlshift or off (UI/ShoppingEditor.lua). Nil until picked,
         -- so an old "Alt-click" checkbox left off still counts.

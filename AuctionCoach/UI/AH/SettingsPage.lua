@@ -130,6 +130,12 @@ local SECTIONS = {
             { label = L.AHW_SET_SHOP_ALERTS, help = L.AHW_SET_SHOP_ALERTS_HELP, toggle = Toggle("shoppingAlerts", true) },
         },
     },
+    {
+        title = L.AHW_SET_SHOPPING,
+        options = {
+            { label = L.AHW_SET_WARBAND, help = L.AHW_SET_WARBAND_HELP, toggle = Toggle("shopCountWarband", true) },
+        },
+    },
 }
 
 function Page:Create(frame, foot)

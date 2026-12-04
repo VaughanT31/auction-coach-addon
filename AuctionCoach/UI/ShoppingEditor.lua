@@ -37,10 +37,11 @@ local function PlainMoney(copper)
     return ("%ds"):format(math.max(1, silver))
 end
 
--- What this character has, bags and banks (warband bank too).
+-- What this character has, bags and banks (warband bank too, unless the
+-- "Count the warband bank" setting is off).
 local function Owned(itemID)
     if not (C_Item and C_Item.GetItemCount) then return 0 end
-    local ok, n = pcall(C_Item.GetItemCount, itemID, true, false, true, true)
+    local ok, n = pcall(C_Item.GetItemCount, itemID, true, false, true, ns.Shopping.CountsWarband())
     return ok and n or 0
 end
 

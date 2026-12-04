@@ -120,6 +120,28 @@ function Shopping:Get(key)
     return key and ns.db and ns.db.shopping and ns.db.shopping[key]
 end
 
+-- Whether the warband bank counts as yours when working out what to buy
+-- (setting, on by default). Crafting orders don't always take materials
+-- from it, so some players turn it off.
+function Shopping.CountsWarband()
+    return not (ns.db and ns.db.settings and ns.db.settings.shopCountWarband == false)
+end
+
+-- How many you have across characters, plus the warband bank when it counts.
+function Shopping.Have(key)
+    local entry = ns.Inventory:GetTotals()[key]
+    if not entry then return 0 end
+    local n = entry.total
+    if not Shopping.CountsWarband() then
+        local wb = entry.where.warband
+        n = n - (wb and wb.bank or 0)
+    end
+    return math.max(0, n)
+end
+
+-- An item's count is how many are still to buy: whoever added it already
+-- took off what you had (Patron Planner, the recipe button), and buying
+-- takes the bought ones off here.
 -- Bought at the AH: what was bought comes off the count, and the item
 -- comes off the list once it's all bought (or when it had no count).
 function Shopping:Bought(key, quantity)

@@ -29,11 +29,16 @@ local function GroupName(note)
     return note or L.AHW_SHOP_UNGROUPED
 end
 
+-- How many are still to buy. The count already leaves out what you had
+-- when the item was added, and comes down as you buy, so Have is shown
+-- for information and not taken off again (1.8.5: it was, so bought items
+-- counted twice and a list could say "You have enough" while short).
 local function Need(item)
-    local need = item.need
-    if not need then return nil end
-    local have = ns.Inventory:GetCount(item.key)
-    return math.max(0, need - have), have
+    return item.need
+end
+
+local function HaveNote()
+    return ns.Shopping.CountsWarband() and L.AHW_SHOP_HAVE_NOTE or L.AHW_SHOP_HAVE_NOTE_NOWB
 end
 
 function Page:Create(frame, foot)
@@ -99,13 +104,11 @@ function Page:Create(frame, foot)
                 local star = Kit.QualityMarkup(Util.ItemIDFromKey(item.key))
                 return star and (name .. " " .. star) or name
             end
-            local left, have = Need(item)
             if col == "need" then return item.need and Kit.Number(item.need) or "-", item.need and C.text or C.faint end
-            if col == "have" then return have and Kit.Number(have) or Kit.Number(ns.Inventory:GetCount(item.key)), C.dim end
+            if col == "have" then return Kit.Number(ns.Shopping.Have(item.key)), C.dim end
             if col == "max" then return Kit.Money(item.max) end
             if col == "lowest" then return item.lowest and Kit.Money(item.lowest) or "-", C.dim end
             if col == "status" then
-                if left == 0 then return L.AHW_SHOP_ENOUGH, C.dim end
                 local s = STATUS[item.status] or STATUS.UNKNOWN
                 if item.status == "WAIT" and item.lowest and item.max > 0 then
                     return L.AHW_SHOP_WAIT_PCT:format(math.floor((item.lowest / item.max - 1) * 100 + 0.5)), s[2]
@@ -130,11 +133,7 @@ function Page:Create(frame, foot)
         end,
         action = {
             width = 60,
-            text = function(item)
-                local left = Need(item)
-                if left == 0 then return nil end
-                return L.AHW_BUY
-            end,
+            text = function() return L.AHW_BUY end,
             onClick = function(item) Page:Open(item) end,
         },
     })
@@ -147,7 +146,7 @@ function Page:Create(frame, foot)
     self.status = Kit.Text(foot, "small", C.dim)
     self.status:SetPoint("LEFT", 12, 0)
     self.status:SetPoint("RIGHT", -470, 0)
-    self.status:SetText(L.AHW_SHOP_HAVE_NOTE)
+    self.status:SetText(HaveNote())
     self.status:SetWordWrap(false)
     self.buyNext = Kit.Button(foot, L.AHW_SHOP_BUY_NEXT, 210, 28, "primary")
     self.buyNext:SetPoint("RIGHT", -12, 0)
@@ -172,7 +171,7 @@ function Page:OnShow(arg)
     if type(arg) == "table" and arg.message then
         AHWindow:Status(self.status, arg.message, C.good)
     else
-        AHWindow:Status(self.status, L.AHW_SHOP_HAVE_NOTE)
+        AHWindow:Status(self.status, HaveNote())
     end
 end
 
