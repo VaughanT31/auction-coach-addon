@@ -18,7 +18,7 @@ The steps from [Today's Plan](Today-s-Plan.md) you can do at the Auction House: 
 2. Every result is marked **Deal**, **Fair**, **Pricey** or **Pushed** against its usual price, with how many are listed and sell a day. Crafted items and reagents show their quality star after the name.
 3. **Click a column title** (Item, Lowest, vs usual, Listed, Per day, Coach) to sort by it, and again to flip the order.
 4. **Filters** hides rarities you don't want, like grey items, or shows only items you can use or from this expansion. It's remembered.
-5. Pick an item to see its listings and usual prices. For materials, type how many (**Max** fills in as many as you can afford), click **Buy**, then **Confirm** once the total is in. Gear and pets are bought one listing at a time.
+5. Pick an item to see its listings, usual prices and a chart of its market value for each of the **last 14 days** (hover it for every day's price; it comes with the desktop app's prices). For materials, type how many (**Max** fills in as many as you can afford), click **Buy**, then **Confirm** once the total is in. Gear and pets are bought one listing at a time.
 
 The **WoW Token** category shows the token's current price, with a button to buy it in Blizzard's window.
 

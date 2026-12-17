@@ -18,6 +18,8 @@
 | `/ac shop add [item] 12.5` | Add an item to your shopping list with the most you'll pay |
 | `/ac shop remove [item]` | Remove an item from your shopping list |
 | `/ac shop alerts` | Turn shopping list alerts on or off |
+| `/ac alert [item] 25` | Sell alert: tell me when the cheapest listing is at least 25g (`/ac alert` lists them, `remove [item]`, `off`) |
+| `/ac since` | What changed since you were last here (`/ac since off` turns the login line off) |
 | `/ac destroy` | What it has learned about milling, prospecting and disenchanting |
 | `/ac scan` | Scan the Auction House now (it must be open), even inside the 15 minute wait |
 | `/ac status` | What the scanner is doing |

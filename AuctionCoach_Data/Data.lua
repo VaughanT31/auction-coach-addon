@@ -44,6 +44,10 @@
 --      market value when there is no usual lowest yet), or under r when
 --      there is one
 --   t  unix time of the snapshot this row came from (optional, defaults to generatedAt)
+--   d  (1.9) the last 14 days of market values, oldest first and ending on the
+--      day of t: 2 base-36 characters a day, each the day's market value as a %
+--      of m ("2s" = 100), "--" for a day without one. Only for items with at
+--      least 3 days. The Buy page draws it as bars.
 -- Destroy fields (optional, desktop app 0.8 and later): per source, an item key
 -- or a gear group "dx:<quality>:<expansion>":
 --   k  DE | MILL | PROSPECT | SALVAGE

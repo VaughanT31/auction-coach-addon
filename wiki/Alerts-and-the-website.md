@@ -8,6 +8,7 @@ With the [desktop app](The-desktop-app.md), you get a Windows notification, and 
 
 - one of your listings is **undercut**,
 - something on your **shopping list** hits your price,
+- one of your **sell alerts** is ready: the cheapest listing reached your price (desktop app 0.11),
 - a listing **sold** while the game was closed,
 - a listing **expired** without selling.
 

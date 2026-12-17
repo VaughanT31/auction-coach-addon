@@ -21,6 +21,19 @@ The **Deals** tab lists items listed well below their usual price that sell at l
 ![The shopping list beside the Auction House](https://ctrlshiftzed.com/assets/img/shots/ac-shopping.webp)
 *The shopping list beside the Auction House*
 
+### Sell alerts
+
+The other side of the shopping list: for things you hold and want to sell at a good price.
+
+- On the Buy page, right-click an item and pick **Sell alert...**, then type your price. Or type `/ac alert [item] 25` (shift-click the item in).
+- When the **cheapest listing** is at or above your price, a chat line and a sound tell you, so you can post at your price and still be the cheapest. At most once every 30 minutes per item.
+- `/ac alert` lists them with where each stands, `/ac alert remove [item]` takes one off, `/ac alert off` turns the chat line off (there's a switch on the Settings page too).
+- With the [desktop app](The-desktop-app.md) (0.11 and up) running, they come as a Windows notification or a Discord message while the game is closed.
+
+### Since you were last here
+
+At login, one chat line says how the prices of what you hold moved since your last logout, the items that moved most, and how many shopping list items and sell alerts are at your price. Only price moves count, not what you bought or sold since. `/ac since` shows it again and `/ac since off` turns it off.
+
 ### Other realms
 
 Items that are cheap on one of your realms and usually sell for more on another. Buy, move it through the Warband Bank, post.

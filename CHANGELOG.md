@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.9.0
+
+- **14 days of prices on the Buy page:** pick an item and a small chart shows its market value for each of the last 14 days, with the lowest and highest. Hover it for every day's price. It comes with the desktop app's prices, so update the desktop app and let it download once.
+- **Sell alerts:** the other side of the shopping list. Right-click an item on the Buy page and pick **Sell alert...**, or type `/ac alert [item] 25`, and Auction Coach tells you (chat and a sound) when the cheapest listing is at or above your price, so you can post at your price and still be the cheapest. `/ac alert` lists them, `/ac alert remove [item]` takes one off. With the desktop app (0.11) running, they come as a Windows notification or a Discord message too, like shopping list alerts.
+- **Since you were last here:** at login, one chat line says how the prices of what you hold moved since your last logout, the items that moved most, and how many shopping list items and sell alerts are at your price. `/ac since` shows it again, `/ac since off` turns it off. Both have a switch on the Settings page.
+
 ## 1.8.5
 
 - **Shopping counted bought items twice:** a list's count is already what you still need to buy (Patron Planner and the recipe button take off what you have), but the Shopping page took off what you have again. After buying, the bought items came off the count and were added to Have, so it could say *You have enough* while you were still short. The count is now used as it is, and Have is shown for information.

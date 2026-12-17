@@ -146,6 +146,8 @@ local function FromData(key, realmName)
         listed = row.c,
         -- Region-wide (materials and other commodities), not per realm.
         commodity = commodity or nil,
+        -- 14 days of daily market values (1.9), see Prices.History.
+        series = row.d and { d = row.d, base = row.m, t = row.t or data.generatedAt or 0 } or nil,
         t = row.t or data.generatedAt or 0,
         source = "data",
     }
@@ -184,6 +186,8 @@ end
 --                price (under the wall when there is one): the queue a resold
 --                item joins (Data.lua only)
 --   commodity    true for region-wide commodities (Data.lua only)
+--   series       the last 14 days of market values, packed (Data.lua only):
+--                read it with Prices.History
 -- }
 function Prices:Get(key, groupKey, realmName)
     if not key or not ns.db then return nil end
@@ -211,6 +215,7 @@ function Prices:Get(key, groupKey, realmName)
         salesPerDay = data.salesPerDay,
         listed = data.listed,
         commodity = data.commodity,
+        series = data.series,
         qty = scan.qty,
     }
     if (scan.minAt or 0) >= data.t then
@@ -219,6 +224,39 @@ function Prices:Get(key, groupKey, realmName)
         result.min, result.minAt = data.min, data.t
     end
     return result
+end
+
+-- The price's last 14 days (1.9): { days = { { day = unix day start,
+-- value = copper or nil }, ... oldest first }, low, high, first, last,
+-- count } or nil when there's no series. Data.lua packs each day as a % of
+-- the market value in 2 base-36 characters, "--" for a day without a price.
+local HISTORY_DAYS = 14
+
+function Prices.History(price)
+    local s = price and price.series
+    if not s or type(s.d) ~= "string" or #s.d ~= HISTORY_DAYS * 2 or not s.base or s.base <= 0 then
+        return nil
+    end
+    local lastDay = math.floor((s.t or 0) / 86400) * 86400
+    local out = { days = {}, count = 0 }
+    for i = 1, HISTORY_DAYS do
+        local chunk = s.d:sub(i * 2 - 1, i * 2)
+        local value
+        if chunk ~= "--" then
+            local pct = tonumber(chunk, 36)
+            if pct then value = math.floor(s.base * pct / 100 + 0.5) end
+        end
+        out.days[i] = { day = lastDay - (HISTORY_DAYS - i) * 86400, value = value }
+        if value then
+            out.count = out.count + 1
+            out.low = math.min(out.low or value, value)
+            out.high = math.max(out.high or value, value)
+            out.first = out.first or value
+            out.last = value
+        end
+    end
+    if out.count == 0 then return nil end
+    return out
 end
 
 function Prices:GetForLink(link)

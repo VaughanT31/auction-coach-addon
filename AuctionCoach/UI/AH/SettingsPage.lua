@@ -128,6 +128,8 @@ local SECTIONS = {
             { label = L.AHW_SET_UNDERCUT, help = L.AHW_SET_UNDERCUT_HELP, toggle = Toggle("undercutPopup", true) },
             { label = L.AHW_SET_SALES, help = L.AHW_SET_SALES_HELP, toggle = Toggle("saleMessages", true) },
             { label = L.AHW_SET_SHOP_ALERTS, help = L.AHW_SET_SHOP_ALERTS_HELP, toggle = Toggle("shoppingAlerts", true) },
+            { label = L.AHW_SET_SELL_ALERTS, help = L.AHW_SET_SELL_ALERTS_HELP, toggle = Toggle("sellAlerts", true) },
+            { label = L.AHW_SET_SINCE, help = L.AHW_SET_SINCE_HELP, toggle = Toggle("sinceLastVisit", true) },
         },
     },
     {

@@ -16,6 +16,7 @@ local Query = AHWindow.Query
 local Page = { id = "buy", title = L.AHW_PAGE_BUY }
 
 local CATS_W, SIDE_W = 150, 240
+local HIST_BARS, HIST_BAR_W, HIST_GAP, HIST_H = 14, 13, 2, 28
 local RECENT_MAX = 6
 
 local SORTS = {
@@ -756,6 +757,38 @@ function Page:Create(frame, foot)
     side.l3, side.v3 = StatLine(side, side.l2, L.AHW_STAT_SALES)
     side.l4, side.v4 = StatLine(side, side.l3, L.AHW_STAT_AHEAD)
 
+    -- The last 14 days of market values (1.9), one bar a day.
+    local hist = CreateFrame("Frame", nil, side)
+    hist:SetPoint("TOPLEFT", side.l4, "BOTTOMLEFT", 0, -10)
+    hist:SetSize(HIST_BARS * HIST_BAR_W + (HIST_BARS - 1) * HIST_GAP, 14 + HIST_H)
+    hist.label = Kit.Text(hist, "small", C.dim)
+    hist.label:SetPoint("TOPLEFT")
+    hist.label:SetText(L.AHW_HISTORY)
+    hist.range = Kit.Text(hist, "small", C.text, "RIGHT")
+    hist.range:SetPoint("TOPRIGHT")
+    hist.bars = {}
+    for i = 1, HIST_BARS do
+        local bar = hist:CreateTexture(nil, "ARTWORK")
+        bar:SetWidth(HIST_BAR_W)
+        bar:SetPoint("BOTTOMLEFT", (i - 1) * (HIST_BAR_W + HIST_GAP), 0)
+        hist.bars[i] = bar
+    end
+    hist:EnableMouse(true)
+    hist:SetScript("OnEnter", function(f)
+        GameTooltip:SetOwner(f, "ANCHOR_LEFT")
+        GameTooltip:SetText(L.AHW_HISTORY)
+        if f.history then
+            for _, d in ipairs(f.history.days) do
+                GameTooltip:AddDoubleLine(date("!%a %d %b", d.day), d.value and Util.FormatMoneyIcons(d.value) or "-",
+                    0.62, 0.62, 0.66, 1, 1, 1)
+            end
+        end
+        GameTooltip:AddLine(L.AHW_HISTORY_TIP, 0.62, 0.62, 0.66, true)
+        GameTooltip:Show()
+    end)
+    hist:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    side.hist = hist
+
     side.listings = Kit.Table(side, {
         rowHeight = 20,
         columns = {
@@ -785,7 +818,7 @@ function Page:Create(frame, foot)
             GameTooltip:Show()
         end,
     })
-    side.listings:SetPoint("TOPLEFT", side.l4, "BOTTOMLEFT", 0, -10)
+    side.listings:SetPoint("TOPLEFT", side.hist, "BOTTOMLEFT", 0, -10)
     side.listings:SetPoint("RIGHT", -8, 0)
     side.listings:SetPoint("BOTTOM", 0, 106)
 
@@ -912,6 +945,10 @@ function Page:RowMenu(owner, row)
     if link and ns.ShoppingEditor then
         entries[#entries + 1] = { text = L.AHW_ADD_TO_SHOPPING, func = function() ns.ShoppingEditor:AddItem(link) end }
     end
+    local key = row.key or (link and Util.ItemKeyFromLink(link))
+    if key and ns.SellAlerts then
+        entries[#entries + 1] = { text = L.AHW_SELL_ALERT, func = function() ns.SellAlerts:Ask(key, link) end }
+    end
     if #entries > 0 then Kit.Menu(owner, entries) end
 end
 
@@ -920,7 +957,7 @@ function Page:RefreshSide()
     local row = state.selected
     local shown = row ~= nil
     for _, region in ipairs({ side.icon, side.name, side.kind, side.box, side.l1, side.v1, side.l2, side.v2,
-        side.l3, side.v3, side.l4, side.v4, side.listings, side.buy, side.totalLabel, side.total }) do
+        side.l3, side.v3, side.l4, side.v4, side.hist, side.listings, side.buy, side.totalLabel, side.total }) do
         region:SetShown(shown)
     end
     side.placeholder:SetShown(not shown)
@@ -963,6 +1000,7 @@ function Page:RefreshSide()
     side.v2:SetText(price and price.historical and Kit.Money(price.historical) or "-")
     side.v3:SetText(price and price.salesPerDay and Kit.Number(price.salesPerDay) or "-")
     side.v4:SetText(price and price.listed and Kit.Number(price.listed) or "-")
+    Page:DrawHistory(price)
 
     local b = state.buy
     if row.isCommodity then
@@ -1010,6 +1048,35 @@ function Page:RefreshSide()
         side.total:SetText("-")
         side.buy:SetText(L.AHW_BUY)
         side.buy:SetEnabled(false)
+    end
+end
+
+-- The 14-day bars: scaled from just under the lowest day to the highest,
+-- today's bar in gold.
+function Page:DrawHistory(price)
+    local hist = self.side.hist
+    local history = ns.Prices.History(price)
+    hist.history = history
+    if not history then
+        hist.range:SetText(L.AHW_HISTORY_NONE)
+        hist.range:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+        for _, bar in ipairs(hist.bars) do bar:Hide() end
+        return
+    end
+    hist.range:SetText(L.AHW_HISTORY_RANGE:format(Kit.Money(history.low), Kit.Money(history.high)))
+    hist.range:SetTextColor(C.text[1], C.text[2], C.text[3])
+    local floor = history.low * 0.85
+    local span = math.max(1, history.high - floor)
+    for i, bar in ipairs(hist.bars) do
+        local d = history.days[i]
+        if d and d.value then
+            bar:SetHeight(math.max(2, math.floor(HIST_H * (d.value - floor) / span + 0.5)))
+            local c = (i == HIST_BARS) and C.gold or C.blue
+            bar:SetColorTexture(c[1], c[2], c[3], i == HIST_BARS and 1 or 0.7)
+            bar:Show()
+        else
+            bar:Hide()
+        end
     end
 end
 

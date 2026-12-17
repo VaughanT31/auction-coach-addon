@@ -43,6 +43,7 @@ The **Deals** tab lists items listed well below their usual price that sell at l
 Two more views on the same tab:
 
 - **Shopping:** your shopping list. Alt-click any item (bags, chat, the Auction House) to add it with the most you'll pay, and Auction Coach tells you (in the list, the tooltip and chat) when one is listed at or below that. Right-click an item to edit or remove it. At the Auction House the list opens beside it, grouped by who added each item (you, Patron Planner, a craft). The **+** on a Cheapest materials row adds that craft's materials, less what you already have. If your crafts don't use what's in your warband bank, turn off **Count the warband bank** in the settings and it's left out of what you have.
+- **Sell alerts (1.9):** the other side of the shopping list. Right-click an item on the Buy page (**Sell alert...**) or type `/ac alert [item] 25`, and Auction Coach tells you, in chat with a sound, when the cheapest listing is at or above your price. The desktop app sends them as Windows notifications and Discord messages too.
 - **Other realms:** cross-realm flips. Items that are cheap on one of your realms and usually sell for more on another. Buy, move it through the warband bank, post.
 - **Craft:** every recipe your characters know, with what its materials cost against what the crafted item sells for.
 
@@ -122,6 +123,8 @@ From then on the app starts with Windows and keeps prices fresh. WoW loads new p
 | `/ac export` | A string for your report on the website |
 | `/ac destroy` | What Auction Coach has learned about milling, prospecting and disenchanting |
 | `/ac shop add [item] 12.5` | Add an item to your shopping list (shift-click it in), with the most you'll pay |
+| `/ac alert [item] 25` | Sell alert: tell me when the cheapest listing is at least 25g (`/ac alert` lists them) |
+| `/ac since` | What changed since you were last here (`/ac since off` turns the login line off) |
 | `/ac scan` | Scan the Auction House now (it must be open) |
 | `/ac options` | Open the options, including your seller style |
 | `/ac help` | List every command |
